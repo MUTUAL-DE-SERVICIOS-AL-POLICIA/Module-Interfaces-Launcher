@@ -8,7 +8,9 @@ services:
       - ./Beneficiary-Interface:/app
       - /app/node_modules
       - /app/.next
-    command: yarn dev -p ${BENEFICIARY_PORT} --hostname 0.0.0.0
+    env_file:
+      - ./Beneficiary-Interface/.env.compose
+    command: ["pnpm", "exec", "next", "dev", "--turbopack", "-p", "${BENEFICIARY_PORT}", "--hostname", "0.0.0.0"]
     restart: always
 
   login-hub-interface:
@@ -19,7 +21,9 @@ services:
       - ./Login-Hub-Interface:/app
       - /app/node_modules
       - /app/.next
-    command: yarn dev -p ${LOGIN_HUB_PORT} --hostname 0.0.0.0
+    env_file:
+      - ./Login-Hub-Interface/.env.compose
+    command: ["pnpm", "exec", "next", "dev", "--turbopack", "-p", "${LOGIN_HUB_PORT}", "--hostname", "0.0.0.0"]
     restart: always
 
   sales-interface:
@@ -30,7 +34,9 @@ services:
       - ./Sales-Interface:/app
       - /app/node_modules
       - /app/.next
-    command: yarn dev -p ${SALES_PORT} --hostname 0.0.0.0
+    env_file:
+      - ./Sales-Interface/.env.compose
+    command: ["pnpm", "exec", "next", "dev", "--turbopack", "-p", "${SALES_PORT}", "--hostname", "0.0.0.0"]
     restart: always
 
   collections-interface:
@@ -41,5 +47,7 @@ services:
       - ./Collections-Interface:/app
       - /app/node_modules
       - /app/.next
-    command: yarn dev -p ${COLLECTIONS_PORT} --hostname 0.0.0.0
+    env_file:
+      - ./Collections-Interface/.env.compose
+    command: ["pnpm", "exec", "next", "dev", "--turbopack", "-p", "${COLLECTIONS_PORT}", "--hostname", "0.0.0.0"]
     restart: always
